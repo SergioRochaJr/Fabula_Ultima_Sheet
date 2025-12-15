@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha Fabula Ultima - Final</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sheet-container">
+    
+    <div class="control-bar">
+        <button class="btn-save" onclick="saveSheet()">💾 Salvar</button>
+        <button class="btn-load" onclick="document.getElementById('file-input').click()">📂 Carregar</button>
+        <input type="file" id="file-input" style="display: none;" accept=".json" onchange="loadSheet(this)">
+    </div>
+
+    <div class="fu-box">
+        <div class="fu-header">Dados do Personagem</div>
+        <div class="fu-body">
+            <div class="header-layout">
+                <div class="portrait-container" onclick="document.getElementById('file-upload').click()">
+                    <span class="portrait-placeholder" id="placeholder-icon">👤</span>
+                    <img id="char-img" class="portrait-img" src="" alt="Personagem">
+                    <input type="file" id="file-upload" style="display:none" accept="image/*" onchange="loadPortrait(this)">
+                </div>
+
+                <div class="header-data">
+                    <div class="header-row-top">
+                        <div class="field-box name-box">
+                            <label>NOME</label>
+                            <input type="text" id="char-name">
+                        </div>
+                        <div class="field-box pronouns-box">
+                            <label>PRONOMES</label>
+                            <input type="text" id="char-pronouns">
+                        </div>
+                        <div class="field-box level-box">
+                            <label>NÍVEL</label>
+                            <input type="number" id="char-level" readonly value="1">
+                        </div>
+                    </div>
+
+                    <div class="header-row-bottom">
+                        <div class="field-box">
+                            <label>IDENTIDADE</label>
+                            <input type="text" id="char-identity">
+                        </div>
+                        <div class="field-box">
+                            <label>TEMA</label>
+                            <input type="text" id="char-theme">
+                        </div>
+                        <div class="field-box">
+                            <label>ORIGEM</label>
+                            <input type="text" id="char-origin">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-layout">
+        
+        <div class="fu-box">
+            <div class="fu-header">Atributos e Condições</div>
+            <div class="fu-body">
+                <div class="attr-grid">
+                    <div></div> <div class="col-header">BASE</div> <div class="col-header">ATUAL</div> <div></div> <div></div> <div></div> 
+
+                    <div class="stat-name">DESTREZA <span style="font-size:1.2em">🍃</span></div>
+                    <select class="stat-select" id="dex-base" onchange="updateStat('dex')"><option value="d6">d6</option><option value="d8" selected>d8</option><option value="d10">d10</option><option value="d12">d12</option></select>
+                    <select class="stat-select" id="dex-curr"><option value="d6">d6</option><option value="d8" selected>d8</option><option value="d10">d10</option><option value="d12">d12</option><option value="d20">d20</option></select>
+                    <div class="status-cell"><input type="checkbox" id="cond-slow" onchange="updateStat('dex')"> LENTO</div>
+                    <div class="bracket-connector"><div class="bracket-line"></div><div class="bracket-point"></div></div>
+                    <div class="status-cell merged-status-cell"><input type="checkbox" id="cond-enraged" onchange="updateStat('dex'); updateStat('ins');"> ENFURECIDO</div>
+
+                    <div class="stat-name">ASTÚCIA <span style="font-size:1.2em">👁️</span></div>
+                    <select class="stat-select" id="ins-base" onchange="updateStat('ins')"><option value="d6">d6</option><option value="d8" selected>d8</option><option value="d10">d10</option><option value="d12">d12</option></select>
+                    <select class="stat-select" id="ins-curr"><option value="d6">d6</option><option value="d8" selected>d8</option><option value="d10">d10</option><option value="d12">d12</option><option value="d20">d20</option></select>
+                    <div class="status-cell"><input type="checkbox" id="cond-dazed" onchange="updateStat('ins')"> ATORDOADO</div>
+                    <div style="grid-column: 1/5; height: 1px; background: #eee; margin: 4px 0;"></div><div style="grid-column: 5/-1;"></div>
+
+                    <div class="stat-name">VIGOR <span style="font-size:1.2em">💪</span></div>
+                    <select class="stat-select" id="mig-base" onchange="updateStat('mig')"><option value="d6">d6</option><option value="d8" selected>d8</option><option value="d10">d10</option><option value="d12">d12</option></select>
+                    <select class="stat-select" id="mig-curr"><option value="d6">d6</option><option value="d8" selected>d8</option><option value="d10">d10</option><option value="d12">d12</option><option value="d20">d20</option></select>
+                    <div class="status-cell"><input type="checkbox" id="cond-weak" onchange="updateStat('mig')"> FRACO</div>
+                    <div class="bracket-connector"><div class="bracket-line"></div><div class="bracket-point"></div></div>
+                    <div class="status-cell merged-status-cell"><input type="checkbox" id="cond-poisoned" onchange="updateStat('mig'); updateStat('wil');"> ENVENENADO</div>
+
+                    <div class="stat-name">VONTADE <span style="font-size:1.2em">🔥</span></div>
+                    <select class="stat-select" id="wil-base" onchange="updateStat('wil')"><option value="d6">d6</option><option value="d8" selected>d8</option><option value="d10">d10</option><option value="d12">d12</option></select>
+                    <select class="stat-select" id="wil-curr"><option value="d6">d6</option><option value="d8" selected>d8</option><option value="d10">d10</option><option value="d12">d12</option><option value="d20">d20</option></select>
+                    <div class="status-cell"><input type="checkbox" id="cond-shaken" onchange="updateStat('wil')"> ABALADO</div>
+                </div>
+
+                <div class="defenses-row">
+                    <div style="text-align:center"><label>DEFESA</label> <input type="number" id="def-val" style="width: 50px; text-align:center; font-size: 1.4rem; font-weight:bold;"></div>
+                    <div style="text-align:center"><label>DEF. MÁGICA</label> <input type="number" id="mdef-val" style="width: 50px; text-align:center; font-size: 1.4rem; font-weight:bold;"></div>
+                    <div style="text-align:center"><label>MOD. INICIATIVA</label> <input type="number" id="init-val" style="width: 50px; text-align:center; font-size: 1.4rem; font-weight:bold;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="fu-box">
+            <div class="fu-header">Status Vital</div>
+            <div class="fu-body">
+                <div class="vitals-box-content">
+                    <table class="points-table">
+                        <thead>
+                            <tr>
+                                <th>RECURSO</th>
+                                <th>MÁX.</th>
+                                <th>ATUAL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="resource-label" style="color:var(--status-red)">PV</span></td>
+                                <td><input type="number" id="hp-max" class="vital-red"></td>
+                                <td><input type="number" id="hp-curr" class="vital-red"></td>
+                            </tr>
+                            <tr>
+                                <td><span class="resource-label" style="color:var(--mana-blue)">PM</span></td>
+                                <td><input type="number" id="mp-max" class="vital-blue"></td>
+                                <td><input type="number" id="mp-curr" class="vital-blue"></td>
+                            </tr>
+                            <tr>
+                                <td><span class="resource-label" style="color:var(--accent-color)">PI</span></td>
+                                <td><input type="number" id="ip-max" class="vital-green" value="6"></td>
+                                <td><input type="number" id="ip-curr" class="vital-green"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div style="border: 2px dashed var(--accent-color); padding: 10px; border-radius: 8px; text-align: center; background: #f0fbf5; margin-top: auto; margin-bottom: auto;">
+                        <label>PONTOS DE FABULA</label>
+                        <input type="number" id="fabula-points" class="big-point-input">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fu-box">
+        <div class="fu-header">Laços <span style="font-size:0.7em; font-weight:normal">(Máx. 6)</span></div>
+        <div class="fu-body">
+            <div id="bond-container"></div>
+            <button class="btn-add" onclick="addBond()" id="btn-add-bond" title="Adicionar Laço">+</button>
+        </div>
+    </div>
+
+    <div class="fu-box">
+        <div class="fu-header">Rituais</div>
+        <div class="fu-body">
+            <div class="rituals-grid">
+                <div style="display:flex; flex-direction:column; align-items:center;">
+                    <div id="ritual-clock-container"></div>
+                    <label style="margin-top:5px; font-size:0.6rem;">Progresso</label>
+                </div>
+                <div>
+                    <div class="check-list-row">
+                        <label style="color:#000;">DISCIPLINA:</label>
+                        <label class="small-check"><input type="checkbox" id="rit-arc"> Arcanismo</label>
+                        <label class="small-check"><input type="checkbox" id="rit-chi"> Quimerismo</label>
+                        <label class="small-check"><input type="checkbox" id="rit-ele"> Elementalismo</label>
+                        <label class="small-check"><input type="checkbox" id="rit-ent"> Entropismo</label>
+                        <label class="small-check"><input type="checkbox" id="rit-rit"> Ritualismo</label>
+                        <label class="small-check"><input type="checkbox" id="rit-spi"> Espiritualismo</label>
+                    </div>
+                    <textarea id="rituals-text" rows="3" placeholder="Lista de rituais aprendidos e efeitos..."></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="class-skill-layout">
+        <div class="fu-box" style="height:fit-content;">
+            <div class="fu-header">Classes & Experiência</div>
+            <div class="fu-body">
+                <div class="class-list-container" id="class-container"></div>
+                <button class="btn-add" onclick="addNewClass()" id="btn-add-class" title="Adicionar Classe">+</button>
+                <div style="margin-top: 15px; border-top: 2px solid #eee; padding-top: 10px; text-align: center;">
+                    <label>XP TOTAL</label>
+                    <input type="number" id="xp-total" style="font-size: 1.5rem; text-align: center; border:none;" placeholder="0">
+                </div>
+            </div>
+        </div>
+
+        <div id="skills-main-container"></div>
+    </div>
+
+    <div class="fu-box">
+        <div class="fu-header">Poderes Heroicos</div>
+        <div class="fu-body">
+            <div id="heroic-container"></div>
+            <button class="btn-add" onclick="addHeroic()" title="Adicionar Poder Heroico">+</button>
+        </div>
+    </div>
+
+    <div class="fu-box">
+        <div class="fu-header">Equipamento</div>
+        <div class="fu-body">
+            <div class="check-list-row" style="border-bottom: 2px solid var(--primary-color);">
+                <label style="color:#000;">EQUIPÁVEL:</label>
+                <label class="small-check"><input type="checkbox" id="eq-chk-armor"> Armadura Marcial</label>
+                <label class="small-check"><input type="checkbox" id="eq-chk-shield"> Escudo Marcial</label>
+                <label class="small-check"><input type="checkbox" id="eq-chk-melee"> Arma Marcial (Corpo)</label>
+                <label class="small-check"><input type="checkbox" id="eq-chk-ranged"> Arma Marcial (Dist.)</label>
+            </div>
+
+            <div class="equipment-row">
+                <div><label class="eq-label">Mão Principal</label><input type="text" id="eq-main-name" placeholder="Item"></div>
+                <div><label class="eq-label">Descrição / Qualidades</label><textarea id="eq-main-desc" rows="1"></textarea></div>
+            </div>
+            <div class="equipment-row">
+                <div><label class="eq-label">Mão Secundária</label><input type="text" id="eq-off-name" placeholder="Item"></div>
+                <div><label class="eq-label">Descrição / Qualidades</label><textarea id="eq-off-desc" rows="1"></textarea></div>
+            </div>
+            <div class="equipment-row">
+                <div><label class="eq-label">Armadura</label><input type="text" id="eq-armor-name" placeholder="Item"></div>
+                <div><label class="eq-label">Descrição / Qualidades</label><textarea id="eq-armor-desc" rows="1"></textarea></div>
+            </div>
+            <div class="equipment-row" style="border:none">
+                <div><label class="eq-label">Acessório</label><input type="text" id="eq-acc-name" placeholder="Item"></div>
+                <div><label class="eq-label">Descrição / Qualidades</label><textarea id="eq-acc-desc" rows="1"></textarea></div>
+            </div>
+            
+            <div class="zenit-box" style="margin-top:10px; text-align:right; display: flex; justify-content: flex-end; align-items: center;">
+                <span class="coin-icon">Z</span>
+                <label style="margin-right:5px; margin-bottom:0;">ZÊNITES:</label> 
+                <input type="number" id="zenit-val" style="width: 100px; text-align:right; font-weight:bold;">
+            </div>
+        </div>
+    </div>
+    
+    <div class="fu-box">
+        <div class="fu-header">Mochila & Anotações</div>
+        <div class="fu-body">
+            <textarea id="backpack-text" rows="5"></textarea>
+        </div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
