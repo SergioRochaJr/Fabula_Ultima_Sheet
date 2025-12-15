@@ -23,9 +23,36 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-
 .btn-load:hover { background-color: #f7dc6f; }
 
 /* Caixas */
-.fu-box { border: 2px solid var(--primary-color); border-radius: 8px; overflow: hidden; background-color: var(--bg-box); display: flex; flex-direction: column; margin-bottom: 10px; }
+.fu-box { border: 2px solid var(--primary-color); border-radius: 8px; overflow: hidden; background-color: var(--bg-box); display: flex; flex-direction: column; margin-bottom: 10px; transition: all 0.3s ease; }
 .fu-header { background-color: var(--primary-color); color: white; text-align: center; font-weight: 800; padding: 6px; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem; border-bottom: 1px solid var(--primary-color); }
 .fu-body { padding: 10px; background: linear-gradient(to bottom right, #ffffff, #f9fbf9); flex-grow: 1; }
+
+/* --- ACCORDION / RECOLHÍVEL --- */
+.fu-header.collapsible {
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+}
+/* Seta padrão (Expandido - Aponta para baixo) */
+.fu-header.collapsible::after {
+    content: '▼';
+    position: absolute;
+    right: 15px;
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+}
+/* Estado Recolhido */
+.fu-box.collapsed .fu-body {
+    display: none;
+}
+.fu-box.collapsed {
+    border-bottom: 2px solid var(--primary-color); /* Mantém borda quando fechado */
+    margin-bottom: 5px;
+}
+/* Seta Recolhida (Aponta para esquerda/lado) */
+.fu-box.collapsed .fu-header.collapsible::after {
+    transform: rotate(90deg);
+}
 
 /* Inputs */
 input[type="text"], input[type="number"], textarea, select { border: none; border-bottom: 1px solid #ccc; background: transparent; width: 100%; padding: 4px; font-family: inherit; color: #000; transition: all 0.2s; }
@@ -37,7 +64,6 @@ label { font-weight: bold; font-size: 0.7rem; color: #555; text-transform: upper
 .header-layout { display: grid; grid-template-columns: 110px 1fr; gap: 15px; align-items: center; }
 .header-data { display: flex; flex-direction: column; gap: 15px; width: 100%; }
 
-/* Linha Superior: Nome, Pronomes, Nível */
 .header-row-top { display: flex; align-items: flex-end; gap: 15px; }
 .name-box { flex-grow: 2; }
 .name-box input { font-size: 1.4rem; font-weight: bold; height: 30px; }
@@ -46,7 +72,6 @@ label { font-weight: bold; font-size: 0.7rem; color: #555; text-transform: upper
 .level-box { width: 80px; }
 .level-box input { font-size: 2.5rem !important; font-weight: 800; text-align: center; border: none; height: 40px; margin-bottom: -5px; }
 
-/* Linha Inferior: Identidade, Tema, Origem */
 .header-row-bottom { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; }
 
 /* Portrait */
@@ -105,12 +130,44 @@ label { font-weight: bold; font-size: 0.7rem; color: #555; text-transform: upper
 .bond-checks { display: flex; justify-content: space-between; font-size: 0.65rem; }
 .bond-checks label { cursor: pointer; display: inline-flex; align-items: center; gap: 2px; font-weight: normal; text-transform: none; }
 .class-list-container { display: flex; flex-direction: column; gap: 8px; }
-.class-row { display: grid; grid-template-columns: 3fr 0.8fr 30px; gap: 10px; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 5px; }
-.level-select { font-weight: bold; text-align: center; background-color: var(--input-bg); border-radius: 4px; padding: 4px; }
+.class-row { display: grid; grid-template-columns: 1fr; gap: 5px; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 5px; }
+.level-select { font-weight: 800; text-align: center; background-color: #e8f5e9; border-radius: 4px; padding: 4px; width: 75px; border: 1px solid #c8e6c9 !important; color: var(--primary-color); }
+.class-benefit-input { font-size: 0.8rem; font-style: italic; color: #555; border-bottom: 1px dashed #ccc !important; width: 95%; margin-left: 5px; }
 .class-skill-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
 .skill-card { border: 1px solid #ddd; border-left: 4px solid var(--accent-color); padding: 8px; margin-bottom: 8px; background: #fff; border-radius: 4px; position: relative; min-height: 60px; }
+.skill-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+.np-select { width: 60px; font-weight: bold; font-size: 0.8rem; background: #fff; border: 1px solid #ccc !important; border-radius: 4px; margin-left: 10px; }
 .skill-placeholder { text-align: center; color: #999; font-style: italic; padding: 10px; }
 .skill-clock-wrapper { float: right; margin-left: 10px; margin-bottom: 5px; }
+
+/* Tabela de Feitiços & Arcanos */
+.spell-header { display: grid; grid-template-columns: 2fr 0.5fr 1fr 1fr 30px; gap: 10px; font-weight: bold; font-size: 0.7rem; color: var(--primary-color); text-transform: uppercase; border-bottom: 2px solid var(--primary-color); margin-bottom: 10px; padding-bottom: 5px; }
+.spell-input { font-size: 0.85rem; }
+.spell-input-small { text-align: center; font-weight: bold; }
+
+.spell-container-row {
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    background: rgba(0,0,0,0.02);
+    border-radius: 4px;
+    padding: 5px;
+}
+.spell-top-row {
+    display: grid;
+    grid-template-columns: 2fr 0.5fr 1fr 1fr 30px; 
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 5px;
+}
+.spell-desc-row textarea {
+    width: 100%;
+    font-size: 0.85rem;
+    font-style: italic;
+    border: 1px dashed #ddd;
+    background: #fff;
+    min-height: 40px;
+}
 
 @media print {
     body { background-color: white; padding: 0; -webkit-print-color-adjust: exact; }
@@ -122,4 +179,8 @@ label { font-weight: bold; font-size: 0.7rem; color: #555; text-transform: upper
     .portrait-container { background-color: #eee !important; -webkit-print-color-adjust: exact; }
     .vital-red { color: var(--status-red) !important; }
     .vital-blue { color: var(--mana-blue) !important; }
+    
+    /* Garantir que seções abram na impressão */
+    .fu-box.collapsed .fu-body { display: block !important; }
+    .fu-header.collapsible::after { display: none; }
 }

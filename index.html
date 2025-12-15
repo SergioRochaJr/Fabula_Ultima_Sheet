@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ficha Fabula Ultima - Final</title>
+    <title>Ficha Fabula Ultima - v1.2</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,8 +11,8 @@
 <div class="sheet-container">
     
     <div class="control-bar">
-        <button class="btn-save" onclick="saveSheet()">💾 Salvar</button>
-        <button class="btn-load" onclick="document.getElementById('file-input').click()">📂 Carregar</button>
+        <button class="btn-save" onclick="saveSheet()">💾 Salvar Ficha</button>
+        <button class="btn-load" onclick="document.getElementById('file-input').click()">📂 Carregar Ficha</button>
         <input type="file" id="file-input" style="display: none;" accept=".json" onchange="loadSheet(this)">
     </div>
 
@@ -142,41 +142,9 @@
         </div>
     </div>
 
-    <div class="fu-box">
-        <div class="fu-header">Laços <span style="font-size:0.7em; font-weight:normal">(Máx. 6)</span></div>
-        <div class="fu-body">
-            <div id="bond-container"></div>
-            <button class="btn-add" onclick="addBond()" id="btn-add-bond" title="Adicionar Laço">+</button>
-        </div>
-    </div>
-
-    <div class="fu-box">
-        <div class="fu-header">Rituais</div>
-        <div class="fu-body">
-            <div class="rituals-grid">
-                <div style="display:flex; flex-direction:column; align-items:center;">
-                    <div id="ritual-clock-container"></div>
-                    <label style="margin-top:5px; font-size:0.6rem;">Progresso</label>
-                </div>
-                <div>
-                    <div class="check-list-row">
-                        <label style="color:#000;">DISCIPLINA:</label>
-                        <label class="small-check"><input type="checkbox" id="rit-arc"> Arcanismo</label>
-                        <label class="small-check"><input type="checkbox" id="rit-chi"> Quimerismo</label>
-                        <label class="small-check"><input type="checkbox" id="rit-ele"> Elementalismo</label>
-                        <label class="small-check"><input type="checkbox" id="rit-ent"> Entropismo</label>
-                        <label class="small-check"><input type="checkbox" id="rit-rit"> Ritualismo</label>
-                        <label class="small-check"><input type="checkbox" id="rit-spi"> Espiritualismo</label>
-                    </div>
-                    <textarea id="rituals-text" rows="3" placeholder="Lista de rituais aprendidos e efeitos..."></textarea>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <div class="class-skill-layout">
         <div class="fu-box" style="height:fit-content;">
-            <div class="fu-header">Classes & Experiência</div>
+            <div class="fu-header collapsible">Classes & Experiência</div>
             <div class="fu-body">
                 <div class="class-list-container" id="class-container"></div>
                 <button class="btn-add" onclick="addNewClass()" id="btn-add-class" title="Adicionar Classe">+</button>
@@ -191,7 +159,15 @@
     </div>
 
     <div class="fu-box">
-        <div class="fu-header">Poderes Heroicos</div>
+        <div class="fu-header collapsible">Laços <span style="font-size:0.7em; font-weight:normal">(Máx. 6)</span></div>
+        <div class="fu-body">
+            <div id="bond-container"></div>
+            <button class="btn-add" onclick="addBond()" id="btn-add-bond" title="Adicionar Laço">+</button>
+        </div>
+    </div>
+
+    <div class="fu-box">
+        <div class="fu-header collapsible">Poderes Heroicos</div>
         <div class="fu-body">
             <div id="heroic-container"></div>
             <button class="btn-add" onclick="addHeroic()" title="Adicionar Poder Heroico">+</button>
@@ -199,7 +175,7 @@
     </div>
 
     <div class="fu-box">
-        <div class="fu-header">Equipamento</div>
+        <div class="fu-header collapsible">Equipamento</div>
         <div class="fu-body">
             <div class="check-list-row" style="border-bottom: 2px solid var(--primary-color);">
                 <label style="color:#000;">EQUIPÁVEL:</label>
@@ -235,9 +211,55 @@
     </div>
     
     <div class="fu-box">
-        <div class="fu-header">Mochila & Anotações</div>
+        <div class="fu-header collapsible">Regras Opcionais</div>
+        <div class="fu-body">
+            <textarea id="optional-rules-text" rows="5" placeholder="Registre Poderes Zero e regras especiais aqui..."></textarea>
+        </div>
+    </div>
+
+    <div class="fu-box">
+        <div class="fu-header collapsible">Mochila & Anotações</div>
         <div class="fu-body">
             <textarea id="backpack-text" rows="5"></textarea>
+        </div>
+    </div>
+
+    <div class="fu-box">
+        <div class="fu-header collapsible">Arcanos e Feitiços</div>
+        <div class="fu-body">
+            <div class="spell-header">
+                <div>Nome</div>
+                <div style="text-align:center">PM</div>
+                <div>Alvos</div>
+                <div>Duração</div>
+                <div></div>
+            </div>
+            <div id="spells-container"></div>
+            <button class="btn-add" onclick="addSpell()" title="Adicionar Feitiço">+</button>
+        </div>
+    </div>
+
+    <div class="fu-box">
+        <div class="fu-header collapsible">Rituais</div>
+        <div class="fu-body">
+            <div class="rituals-grid">
+                <div style="display:flex; flex-direction:column; align-items:center;">
+                    <div id="ritual-clock-container"></div>
+                    <label style="margin-top:5px; font-size:0.6rem;">Progresso</label>
+                </div>
+                <div>
+                    <div class="check-list-row">
+                        <label style="color:#000;">DISCIPLINA:</label>
+                        <label class="small-check"><input type="checkbox" id="rit-arc"> Arcanismo</label>
+                        <label class="small-check"><input type="checkbox" id="rit-chi"> Quimerismo</label>
+                        <label class="small-check"><input type="checkbox" id="rit-ele"> Elementalismo</label>
+                        <label class="small-check"><input type="checkbox" id="rit-ent"> Entropismo</label>
+                        <label class="small-check"><input type="checkbox" id="rit-rit"> Ritualismo</label>
+                        <label class="small-check"><input type="checkbox" id="rit-spi"> Espiritualismo</label>
+                    </div>
+                    <textarea id="rituals-text" rows="3" placeholder="Lista de rituais aprendidos e efeitos..."></textarea>
+                </div>
+            </div>
         </div>
     </div>
 
