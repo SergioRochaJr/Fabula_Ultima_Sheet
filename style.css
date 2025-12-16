@@ -62,7 +62,7 @@ label { font-weight: bold; font-size: 0.7rem; color: #555; text-transform: upper
 
 /* --- HEADER ALINHADO --- */
 .header-layout { display: grid; grid-template-columns: 110px 1fr; gap: 15px; align-items: center; }
-.header-data { display: flex; flex-direction: column; gap: 15px; width: 100%; }
+.header-data { display: flex; flex-direction: column; gap: 10px; width: 100%; } /* Gap reduzido para caber melhor */
 
 .header-row-top { display: flex; align-items: flex-end; gap: 15px; }
 .name-box { flex-grow: 2; }
@@ -71,8 +71,9 @@ label { font-weight: bold; font-size: 0.7rem; color: #555; text-transform: upper
 .pronouns-box input { font-size: 1rem; height: 30px; }
 .level-box { width: 80px; }
 .level-box input { font-size: 2.5rem !important; font-weight: 800; text-align: center; border: none; height: 40px; margin-bottom: -5px; }
-
-.header-row-bottom { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; }
+.header-row-middle { width: 100%; }
+.header-row-middle input { font-weight: bold; color: var(--primary-color); }
+.header-row-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
 
 /* Portrait */
 .portrait-container { width: 100px; height: 100px; border-radius: 50%; border: 3px solid var(--primary-color); background-color: #eee; overflow: hidden; cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center; }
@@ -122,10 +123,40 @@ label { font-weight: bold; font-size: 0.7rem; color: #555; text-transform: upper
 .btn-add:hover { background-color: var(--accent-color); }
 .btn-del { color: var(--status-red); border: 1px solid #ddd; background: #fff; border-radius: 4px; width: 20px; height: 20px; font-size: 10px; cursor: pointer; margin-left: 5px; display: flex; align-items: center; justify-content: center; }
 .btn-del:hover { background-color: #fee; border-color: var(--status-red); }
-.btn-del-skill { position: absolute; right: 5px; top: 5px; border: none; background: transparent; color: #ccc; font-size: 1rem; cursor: pointer; }
-.btn-del-skill:hover { color: var(--status-red); }
+
+/* --- CORREÇÃO AQUI (Botão X Skill) --- */
+.btn-del-skill {
+    position: static !important; /* Remove posicionamento absoluto */
+    width: 26px;
+    height: 26px;
+    border: 1px solid #e0e0e0;
+    color: #999;
+    border-radius: 4px;
+    background: #f9f9f9;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-size: 14px;
+}
+
+.btn-del-skill:hover {
+    background: #fee;
+    color: var(--status-red);
+    border-color: var(--status-red);
+}
+
+.skill-desc {
+    width: 100%;
+    resize: vertical;
+    min-height: 40px;
+    margin-top: 2px;
+}
 .btn-clock-skill { position: absolute; right: 30px; top: 5px; border: 1px solid #ddd; background: #f9f9f9; color: var(--primary-color); font-size: 0.7rem; cursor: pointer; padding: 2px 5px; border-radius: 4px; }
 .btn-clock-skill:hover { background: #e0f0e9; border-color: var(--primary-color); }
+
 .bond-row { display: grid; grid-template-columns: 1.5fr 3fr 30px; gap: 10px; border-bottom: 1px dotted #ccc; padding: 6px 0; align-items: center; }
 .bond-checks { display: flex; justify-content: space-between; font-size: 0.65rem; }
 .bond-checks label { cursor: pointer; display: inline-flex; align-items: center; gap: 2px; font-weight: normal; text-transform: none; }
@@ -134,9 +165,51 @@ label { font-weight: bold; font-size: 0.7rem; color: #555; text-transform: upper
 .level-select { font-weight: 800; text-align: center; background-color: #e8f5e9; border-radius: 4px; padding: 4px; width: 75px; border: 1px solid #c8e6c9 !important; color: var(--primary-color); }
 .class-benefit-input { font-size: 0.8rem; font-style: italic; color: #555; border-bottom: 1px dashed #ccc !important; width: 95%; margin-left: 5px; }
 .class-skill-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-.skill-card { border: 1px solid #ddd; border-left: 4px solid var(--accent-color); padding: 8px; margin-bottom: 8px; background: #fff; border-radius: 4px; position: relative; min-height: 60px; }
-.skill-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
-.np-select { width: 60px; font-weight: bold; font-size: 0.8rem; background: #fff; border: 1px solid #ccc !important; border-radius: 4px; margin-left: 10px; }
+
+/* --- CORREÇÃO AQUI (Skill Card) --- */
+.skill-card {
+    border: 1px solid #ddd;
+    border-left: 4px solid var(--accent-color);
+    padding: 8px;
+    margin-bottom: 8px;
+    background: #fff;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.skill-card-header {
+    display: flex;
+    align-items: center;     /* Centraliza itens verticalmente */
+    justify-content: space-between;
+    gap: 10px;               /* Espaço entre o Nome e os Controles */
+    width: 100%;
+}
+
+.skill-name {
+    flex-grow: 1;            /* O nome ocupa todo o espaço disponível */
+    width: auto !important;  /* Remove largura fixa antiga */
+    font-weight: bold;
+    color: var(--primary-color);
+}
+.skill-controls {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;          /* Impede que esses botões encolham */
+}
+
+.np-select {
+    width: 70px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    background: #fff;
+    border: 1px solid #ccc !important;
+    border-radius: 4px;
+    margin: 0 !important;    /* Remove margens antigas que causavam bug */
+    height: 26px;
+}
 .skill-placeholder { text-align: center; color: #999; font-style: italic; padding: 10px; }
 .skill-clock-wrapper { float: right; margin-left: 10px; margin-bottom: 5px; }
 

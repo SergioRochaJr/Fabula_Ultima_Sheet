@@ -118,7 +118,6 @@ function createSkillBox(id, initialName) {
     box.className = 'fu-box skill-box-container';
     box.id = `skill-box-${id}`;
     const displayName = initialName ? initialName : `Nova Classe`;
-
     box.innerHTML = `
         <div class="fu-header collapsible" id="skill-header-${id}">Habilidades de ${displayName}</div>
         <div class="fu-body">
@@ -129,8 +128,6 @@ function createSkillBox(id, initialName) {
         </div>
     `;
     skillsContainer.appendChild(box);
-    
-    // Ativa o click na nova caixa de skill criada dinamicamente
     const header = box.querySelector('.fu-header.collapsible');
     header.addEventListener('click', function() {
         this.parentElement.classList.toggle('collapsed');
@@ -139,6 +136,21 @@ function createSkillBox(id, initialName) {
 
 function addNewClass(initialName = '', initialLevel = 1, initialBenefit = '') {
     const container = document.getElementById('class-container');
+    if (initialName === '') {
+        const currentRows = container.querySelectorAll('.class-row');
+        let nonMasteredCount = 0;
+        
+        currentRows.forEach(row => {
+            const levelVal = parseInt(row.querySelector('.level-select').value);
+            if (levelVal < 10) nonMasteredCount++;
+        });
+
+        if (nonMasteredCount >= 3) {
+            alert("⚠️ Regra do Fabula Ultima:\nVocê só pode manter até 3 classes não-dominadas (Nível < 10) simultaneamente.\n\nEvolua uma classe para o Nível 10 para abrir um novo espaço.");
+            return;
+        }
+    }
+
     classCounter++;
     const uniqueId = classCounter;
     const div = document.createElement('div');
@@ -175,49 +187,24 @@ function removeClass(id) {
     updateCharLevel();
 }
 
-function addSkill(classId, name='', desc='', np=1, clock=null) {
+function addSkill(classId, name='', desc='', np=1) {
     const placeholder = document.getElementById(`placeholder-${classId}`);
     if(placeholder) placeholder.style.display = 'none';
-
     const listContainer = document.getElementById(`skill-list-${classId}`);
     const div = document.createElement('div');
     div.className = 'skill-card';
-    
     let npOptions = '';
     for(let i=1; i<=10; i++) npOptions += `<option value="${i}" ${i == np ? 'selected' : ''}>NP ${i}</option>`;
-
     div.innerHTML = `
         <div class="skill-card-header">
-            <input type="text" class="skill-name" placeholder="Nome da Habilidade" value="${name}" style="font-weight: bold; width: 60%;">
-            <div style="display:flex; align-items:center;">
+            <input type="text" class="skill-name" placeholder="Nome da Habilidade" value="${name}">
+            <div class="skill-controls">
                 <select class="np-select skill-np">${npOptions}</select>
-                <button class="btn-del-skill" onclick="this.closest('.skill-card').remove()">×</button>
+                <button class="btn-del-skill" title="Remover Habilidade" onclick="this.closest('.skill-card').remove()">✕</button>
             </div>
         </div>
-        <div style="position:relative;">
-             <textarea class="skill-desc" rows="2" placeholder="Descrição do efeito...">${desc}</textarea>
-             <button class="btn-clock-skill" onclick="addClockToSkill(this)" ${clock ? 'style="display:none"' : ''}>⏱️ Add Relógio</button>
-        </div>
+        <textarea class="skill-desc" rows="2" placeholder="Descrição do efeito...">${desc}</textarea>
     `;
-
-    if (clock !== null) {
-        const wrapper = document.createElement('div');
-        wrapper.className = 'skill-clock-wrapper';
-        const uniqueId = 'clock-load-' + Math.random().toString(36).substr(2, 9);
-        const svg = createClockSVG(uniqueId);
-        svg.setAttribute('data-value', clock);
-        updateClockVisuals(svg, clock);
-        
-        const removeBtn = document.createElement('div');
-        removeBtn.innerText = 'x';
-        removeBtn.style.textAlign = 'center'; removeBtn.style.cursor = 'pointer';
-        removeBtn.style.fontSize = '10px'; removeBtn.style.color = '#c0392b';
-        removeBtn.onclick = function() { wrapper.remove(); div.querySelector('.btn-clock-skill').style.display = 'inline-block'; };
-        
-        wrapper.appendChild(svg);
-        wrapper.appendChild(removeBtn);
-        div.querySelector('.skill-desc').parentNode.insertBefore(wrapper, div.querySelector('.skill-desc'));
-    }
 
     listContainer.appendChild(div);
 }
@@ -247,12 +234,14 @@ function addHeroic() {
     div.className = 'skill-card';
     div.innerHTML = `
         <div class="skill-card-header">
-            <input type="text" class="skill-name" placeholder="Nome do Poder Heroico" style="font-weight: bold; width: 75%; color: #1a472a;">
-            <button class="btn-del-skill" onclick="this.closest('.skill-card').remove()">×</button>
+            <input type="text" class="skill-name" placeholder="Nome do Poder Heroico" style="font-weight: bold; color: #1a472a;">
+            <div class="skill-controls">
+                <button class="btn-del-skill" title="Remover Poder" onclick="this.closest('.skill-card').remove()">✕</button>
+            </div>
         </div>
         <div style="position:relative;">
             <textarea class="skill-desc" rows="2" placeholder="Efeito..."></textarea>
-            <button class="btn-clock-skill" onclick="addClockToSkill(this)">⏱️ Add Relógio</button>
+            <button class="btn-clock-skill" onclick="addClockToSkill(this)" style="position:absolute; bottom:5px; right:5px; font-size:10px;">⏱️ Add Relógio</button>
         </div>
     `;
     container.appendChild(div);
